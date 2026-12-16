@@ -1,0 +1,94 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.com-junkawasaki-jigen-v1",
+  "ontologyApiName": "comJunkawasakiJigen",
+  "ontologySha256": "27941539d6379b0a70b947cadb6562062772a1fd8fb3c54d05bbeaa7be77d3fd",
+  "ontologyMetadataSha256": "8fa91bf8b96b8e15fbb3ef512f648e36727cff5e14d78953a6c4355371ab237a",
+  "sdkTreeSha256": "20560751f628d850f82dc50e9002d772008b2ef9a4f0115e7701436779975ea0",
+  "fileCount": 21,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "8a8459f150b1f2f0b0ee5b9b006169272ee02b2a2c9586979add2d12ae0dcdd8"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "4e44b06976f4f23b90ff38b509ae9a2badfc46f9998bf60c3c6a49a435dafefd"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "b4be9ce69e03ddce74164e4ef128ae57646803547834c6e6054ee9e3540dc0c9"
+    },
+    {
+      "path": "sdk/ontology/actions/activatePhysicsWorld.ts",
+      "sha256": "db196614d07f3c1edcf573f204cfbc375caffb45865d3a5a5c684b3dfa4f0cf1"
+    },
+    {
+      "path": "sdk/ontology/actions/createSceneDefinition.ts",
+      "sha256": "22884410c93cfd4ff172ff39227c7706c5de9f5ca7ef5b00304ba80f62d86155"
+    },
+    {
+      "path": "sdk/ontology/actions/recordBenchmarkRun.ts",
+      "sha256": "16e523b428eacea5b815b31ed99090ec383e84e651695e03bb38e458a6ddaf87"
+    },
+    {
+      "path": "sdk/ontology/actions/registerSceneVertex.ts",
+      "sha256": "a20ef3a731b3912bc5de316807a69e3a1bc6aaed5db6523a54d8fb5bf6afa7ab"
+    },
+    {
+      "path": "sdk/ontology/actions/validateDslProgram.ts",
+      "sha256": "f2cff8ca7f8b915abb298f1d96a468e7f3fd0a0189876c4cb5e40aae495109e6"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "32fd3b14f7539411a4977738b2d44446d35d82913913c7344ca84ace0e1cf16a"
+    },
+    {
+      "path": "sdk/ontology/objects/DslProgram.ts",
+      "sha256": "82ad64905abaf248daf527a8d5789b24064facd0846f8a92ef2011e6366e1efd"
+    },
+    {
+      "path": "sdk/ontology/objects/PerformanceBenchmark.ts",
+      "sha256": "c3250aa8b84847c9782c221e4b6a1cdb76ba0fc1762fd52a9526bd13f9fab87e"
+    },
+    {
+      "path": "sdk/ontology/objects/PhysicsWorld.ts",
+      "sha256": "6a6761fc39877435fcd335c16f5764cdd91603244854a6bd788c6eb79ebd0de5"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "20a579a02cd067f3afcbf560939d0dbf3bcf5e6b34c27cc8c195d7b920bfc7ef"
+    },
+    {
+      "path": "sdk/ontology/objects/SceneDefinition.ts",
+      "sha256": "77453ce7565bbce6a58263e415604b9fe36b9dc9feaa3306a8c5f103577cc865"
+    },
+    {
+      "path": "sdk/ontology/objects/SceneEdge.ts",
+      "sha256": "09def6563b55037dbcf0a72704e5219f255941372fe8675127e6598db5f4aa61"
+    },
+    {
+      "path": "sdk/ontology/objects/SceneVertex.ts",
+      "sha256": "abdce860a827b007cb4dfbce16987ce2f2afa5b31e0e5cf9a18886b6b38e44ae"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "2308aeccdb0e66b0219de0d85c4c0ea4fc87b9eef51f41a105c489f3d3b95af2"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

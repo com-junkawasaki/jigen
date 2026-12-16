@@ -1,0 +1,18 @@
+; Markdown Documentation OaC Manifest for com-junkawasaki/jigen
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology com.junkawasaki.jigensceneontology.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "com-junkawasaki/jigen")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 1)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 10876)
+    (:md/sha256 "c245c0183ac4bcc7c2c348ac16844ad754eb261f5864579124e435db402c2d79"))
+
+)
