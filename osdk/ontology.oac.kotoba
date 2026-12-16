@@ -1,0 +1,136 @@
+; Pure Kotoba S-form Companion Ontology for com-junkawasaki/jigen
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology com.junkawasaki.jigensceneontology.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "com-junkawasaki/jigen")
+  (:iri-base "https://itonami.cloud/ns/jigen-scene-ontology#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :jigen-scene-ontology/SceneDefinition
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :jigen-scene-ontology/entityId)
+    (:required [:jigen-scene-ontology/entityId :jigen-scene-ontology/sceneName :jigen-scene-ontology/version :jigen-scene-ontology/isActive :jigen-scene-ontology/objectCount])
+    (:invariant "forall v in SceneVertex: exists e in SceneEdge such that e.sourceVertex == v or e.targetVertex == v")
+    (:meaning "Ensures that every SceneVertex is reachable from a SceneDefinition root and that no orphan vertices exist."))
+
+  (class :jigen-scene-ontology/SceneVertex
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :jigen-scene-ontology/entityId)
+    (:required [:jigen-scene-ontology/entityId :jigen-scene-ontology/vertexLabel :jigen-scene-ontology/positionX :jigen-scene-ontology/positionY :jigen-scene-ontology/positionZ :jigen-scene-ontology/isStatic])
+    (:invariant "forall w in PhysicsWorld: deterministic(w.gravityStrength, w.timeStep, w.solverIterations) implies reproducible(w)")
+    (:meaning "Guarantees that a PhysicsWorld with identical initial conditions produces identical simulation states."))
+
+  (class :jigen-scene-ontology/SceneEdge
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :jigen-scene-ontology/entityId)
+    (:required [:jigen-scene-ontology/entityId :jigen-scene-ontology/edgeType :jigen-scene-ontology/weight :jigen-scene-ontology/isDirected :jigen-scene-ontology/lastModified])
+    (:invariant "forall p in DslProgram: p.parseStatus == 'ok' implies p.diagnosticCount == 0 and exists s in SceneDefinition such that p.sourceProgram refer")
+    (:meaning "Ensures that a DslProgram with parseStatus 'ok' has zero diagnostics and all referenced scenes exist."))
+
+  (class :jigen-scene-ontology/PhysicsWorld
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :jigen-scene-ontology/entityId)
+    (:required [:jigen-scene-ontology/entityId :jigen-scene-ontology/gravityStrength :jigen-scene-ontology/timeStep :jigen-scene-ontology/solverIterations :jigen-scene-ontology/isPaused :jigen-scene-ontology/lastTick])
+    (:invariant "forall b1, b2 in PerformanceBenchmark: b1.entityId != b2.entityId implies no shared PhysicsWorld between b1 and b2")
+    (:meaning "Prevents concurrent benchmark runs from contaminating each other's measurements."))
+
+  (class :jigen-scene-ontology/DslProgram
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :jigen-scene-ontology/entityId)
+    (:required [:jigen-scene-ontology/entityId :jigen-scene-ontology/programSource :jigen-scene-ontology/parseStatus :jigen-scene-ontology/diagnosticCount :jigen-scene-ontology/compiledAt :jigen-scene-ontology/isValid])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A parsed DSL program containing scene definitions, physics configurations, and rendering directives."))
+
+  (class :jigen-scene-ontology/PerformanceBenchmark
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :jigen-scene-ontology/entityId)
+    (:required [:jigen-scene-ontology/entityId :jigen-scene-ontology/benchmarkName :jigen-scene-ontology/throughputOpsPerSec :jigen-scene-ontology/latencyMs :jigen-scene-ontology/memoryPeakBytes :jigen-scene-ontology/runTimestamp])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A recorded benchmark run measuring throughput, latency, and memory usage of the Jigen engine."))
+
+  (relation :jigen-scene-ontology/sceneContainsVertex
+    (:from :jigen-scene-ontology/SceneDefinition)
+    (:to :jigen-scene-ontology/SceneVertex)
+    (:foreign-key :jigen-scene-ontology/entityId))
+
+  (relation :jigen-scene-ontology/vertexConnectedByEdge
+    (:from :jigen-scene-ontology/SceneVertex)
+    (:to :jigen-scene-ontology/SceneEdge)
+    (:foreign-key :jigen-scene-ontology/entityId))
+
+  (relation :jigen-scene-ontology/sceneSimulatedByWorld
+    (:from :jigen-scene-ontology/SceneDefinition)
+    (:to :jigen-scene-ontology/PhysicsWorld)
+    (:foreign-key :jigen-scene-ontology/entityId))
+
+  (relation :jigen-scene-ontology/programDefinesScene
+    (:from :jigen-scene-ontology/DslProgram)
+    (:to :jigen-scene-ontology/SceneDefinition)
+    (:foreign-key :jigen-scene-ontology/entityId))
+
+  (relation :jigen-scene-ontology/worldMeasuredByBenchmark
+    (:from :jigen-scene-ontology/PhysicsWorld)
+    (:to :jigen-scene-ontology/PerformanceBenchmark)
+    (:foreign-key :jigen-scene-ontology/entityId))
+
+  (cross-relation :jigen-scene-ontology/jigenSceneOntologyToRepositoryAnchor
+    (:from :jigen-scene-ontology/SceneDefinition)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :jigen-scene-ontology/repositoryAnchorId))
+
+  (cross-relation :jigen-scene-ontology/jigenSceneOntologyToCanonicalParent
+    (:from :jigen-scene-ontology/SceneDefinition)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :jigen-scene-ontology/canonicalTargetId))
+
+  (action :jigen-scene-ontology/create-scene-definition
+    (:target :jigen-scene-ontology/SceneDefinition)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new scene definition with initial object hierarchy and rendering parameters."))
+
+  (action :jigen-scene-ontology/register-scene-vertex
+    (:target :jigen-scene-ontology/SceneVertex)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new vertex node in the V-E-I graph with 3D position and static/dynamic flag."))
+
+  (action :jigen-scene-ontology/activate-physics-world
+    (:target :jigen-scene-ontology/PhysicsWorld)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Resumes simulation on a paused physics world, advancing the Rapier3D solver."))
+
+  (action :jigen-scene-ontology/validate-dsl-program
+    (:target :jigen-scene-ontology/DslProgram)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs the DSL parser against a program source and updates parse status and diagnostics."))
+
+  (action :jigen-scene-ontology/record-benchmark-run
+    (:target :jigen-scene-ontology/PerformanceBenchmark)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a new benchmark execution with throughput, latency, and memory metrics."))
+
+)
